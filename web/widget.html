@@ -216,6 +216,8 @@ let data = null, analysisResult = null, activeOperation = null, driveOperation =
 let driveActing = false, driveConfigured = true, autoStartArmed = false, closed = false;
 // 同一 job 在此介面生命週期只自動啟動一次；重複 prepare 或失敗後改走手動按鈕（送出冪等由伺服器去重）。
 const autoStartedJobs = new Set();
+// Only the analysis this widget started on its own may send the summary request; manual retries never do.
+let autoAnalysisOperationId = null;
 // 首屏只放前 10 筆，避免 ChatGPT 內嵌卡被證據撐到好幾個螢幕高；「顯示更多」一次補 50 筆。
 const EVIDENCE_PAGE = 10, EVIDENCE_MORE = 50;
 let lastPersisted = "";
@@ -296,7 +298,7 @@ function request(method, params) {
 function ensureBridge() {
   if (!bridgePromise) bridgePromise = request("ui/initialize", {
     protocolVersion: "2026-01-26", appCapabilities: {},
-    appInfo: { name: "video-timeline-pipeline", version: "22" },
+    appInfo: { name: "video-timeline-pipeline", version: "23" },
   }).then(result => {
     window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} }, "*");
     return result;
@@ -699,6 +701,8 @@ function acceptOperation(value, version, expectedKind, opts = {}) {
         ? "A 分析已完成；請以下方報告狀態確認 Drive 上傳與合併指令。"
         : "A 分析僅有部分結果，請先檢查品質與缺漏。");
       if (!opts.fromRestore) refreshReport(version);
+      // The model's turn has usually ended by now; hand it the evidence once (remounts never resend).
+      if (!opts.fromRestore && value.result?.status === "complete" && value.operation_id === autoAnalysisOperationId && !receipts[followUpKey()]) askChatGPT();
     }
     else if (value.result_kind === "report") refreshReport(version);
     else if (value.result_kind === "drive") applyDrive(value.result);
@@ -844,6 +848,7 @@ async function autoStartParallel(version) {
     try {
       const analysis = await callTool("analyze_prepared_video", { job_id: data.job_id, background: true }, version);
       checkCurrent(version);
+      autoAnalysisOperationId = analysis?.operation_id || null;
       acceptOperation(analysis, version);
     } catch (error) { if (current(version)) { uncertainStart = true; status(error.message + " 請先重新取得狀態；未自動重送工作。"); } }
     finally { if (current(version)) { acting = false; updateButtons(); } }
