@@ -102,5 +102,51 @@ async function test(name, run) { await run(); console.log('ok ' + (++count) + ' 
       assert.equal(h.prompts.length, 0);
     } finally { releaseAnalysis?.(pending('analysis-1', 'analyze')); await h.flush(); }
   });
+  // The model's turn usually ends before the widget's analysis finishes; without a
+  // follow-up ChatGPT never reads the visual timeline (job 6b0f4d853a79, 2026-11-29).
+  const autoStartFlow = (result, prepared = job('first')) => ({ output: { ...pending('prepare-1', 'prepare'), job_id: undefined }, respond(name, args) {
+    if (name === 'get_video_job') return args.operation_id === 'prepare-1' ? completed(prepared, 'prepared', 'prepare-1') : completed(result, 'analysis', 'analysis-1');
+    if (name === 'get_prepared_video') return { prepared, analysis: null, drive_configured: false };
+    if (name === 'analyze_prepared_video') return pending('analysis-1', 'analyze');
+    throw new Error('Unexpected ' + name);
+  } });
+  await test('auto-started analysis completion sends one summary request', async () => {
+    const h = harness(autoStartFlow(analysis('first')));
+    await h.flush(); await h.poll(); await h.flush();
+    assert.deepEqual(h.calls.map(call => call.name), ['get_video_job', 'get_prepared_video', 'analyze_prepared_video']);
+    assert.equal(h.prompts.length, 0, 'no request before the analysis completes');
+    await h.poll(); await h.flush();
+    assert.equal(h.prompts.length, 1);
+    assert(h.prompts[0].includes('job_id=first') && h.prompts[0].includes('get_prepared_video'));
+    assert.equal(h.elements.get('ask').disabled, true, 'the manual button must not resend');
+  });
+  await test('partial auto-started analysis waits for the user', async () => {
+    const h = harness(autoStartFlow(analysis('first', true)));
+    await h.flush(); await h.poll(); await h.flush(); await h.poll(); await h.flush();
+    assert.equal(h.prompts.length, 0);
+    assert.equal(h.elements.get('ask').disabled, false);
+  });
+  await test('a manual retry after a partial auto-start never sends on its own', async () => {
+    // Review finding: eligibility belongs to the auto-started operation, not the job.
+    let analyses = 0;
+    const h = harness({ output: { ...pending('prepare-1', 'prepare'), job_id: undefined }, respond(name, args) {
+      if (name === 'get_video_job') return args.operation_id === 'prepare-1' ? completed(job('first'), 'prepared', 'prepare-1')
+        : args.operation_id === 'analysis-1' ? completed(analysis('first', true), 'analysis', 'analysis-1') : completed({ ...analysis('first'), cache_signature: 'retry' }, 'analysis', 'analysis-2');
+      if (name === 'get_prepared_video') return { prepared: job('first'), analysis: null, drive_configured: false };
+      if (name === 'analyze_prepared_video') return pending('analysis-' + (++analyses), 'analyze');
+      throw new Error('Unexpected ' + name);
+    } });
+    await h.flush(); await h.poll(); await h.flush(); await h.poll(); await h.flush();
+    assert.equal(h.prompts.length, 0);
+    await h.click('analyze'); await h.poll(); await h.flush();
+    assert.equal(analyses, 2, 'the manual retry must reach the server');
+    assert.equal(h.prompts.length, 0);
+    assert.equal(h.elements.get('ask').disabled, false, 'the user can still ask manually');
+  });
+  await test('restored analysis never sends a request on its own', async () => {
+    const h = harness({ output: job('first'), snapshot: { prepared: job('first'), analysis: analysis('first'), drive_configured: false, latest_operation: completed(analysis('first'), 'analysis', 'analysis-1') } });
+    await h.flush();
+    assert.equal(h.prompts.length, 0);
+  });
   console.log('PASS: ' + count + ' inert submission controls; actual queue worker timing belongs to separate owned-process tests.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

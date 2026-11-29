@@ -67,7 +67,7 @@ MCP_PUBLIC_BASE_URL = (
 MCP_MEDIA_BASE_URL = (
     os.getenv("MCP_MEDIA_BASE_URL", "") or MCP_PUBLIC_BASE_URL
 ).rstrip("/")
-WIDGET_VERSION = 22
+WIDGET_VERSION = 23
 
 
 def ui_uri(version: int) -> str:
@@ -1679,7 +1679,10 @@ def tool_result(manifest: dict) -> types.CallToolResult:
                 text=(
                     f"已準備 {len(payload['segments'])} 個影片分段（{payload['duration_seconds']:.1f} 秒）。"
                     "準備完成後 widget 會自動同時啟動分析與 Drive 上傳（已設定時），互不等待；請勿同時重複呼叫。"
-                    "收到逐字稿與畫面時間軸後才整理；Drive 交接只放檔案 ID／網址／大小與分段時間，不要只根據 metadata 摘要。"
+                    "分析可能要數分鐘，結果只送到 widget；完成後 widget 會自動送出一次整理要求，屆時再用 get_prepared_video "
+                    "讀逐字稿與畫面時間軸整理。在那之前不要只根據標題、貼文說明或 metadata 撰寫內容摘要，"
+                    "只告訴使用者分析進行中，也不要反覆輪詢；get_prepared_video 已有 analysis（先前分析過）時可直接據此整理。"
+                    "Drive 交接只放檔案 ID／網址／大小與分段時間。"
                 ),
             ),
             *links,
@@ -2484,7 +2487,11 @@ async def probe_video_source(url: str) -> dict[str, Any]:
         "Download and split MP4 segments. Prefer background=true. Busy synchronous calls are queued automatically; on status=queued poll get_video_job. After preparation "
         "completes, the widget automatically starts analyze_prepared_video and upload_prepared_video_to_drive "
         "in parallel without waiting for button presses. "
-        "Do not call analysis concurrently with the widget. Supports public URLs accepted by the pipeline. "
+        "Do not call analysis concurrently with the widget. Analysis results reach only the widget; when they "
+        "complete, the widget sends one follow-up asking you to summarize via get_prepared_video. Until then, do not "
+        "summarize the content from the title, post description or metadata: tell the user the analysis is running "
+        "and do not keep polling. If get_prepared_video already returns analysis, summarize from it. "
+        "Supports public URLs accepted by the pipeline. "
         "Call probe_video_source first when a source might be private or unsupported. "
         "When error_code is present, relay user_message and next_steps; do not speculate about causes. "
         "For private/login-required videos, ask the user to upload the MP4 and use prepare_uploaded_video."
@@ -2530,6 +2537,7 @@ async def prepare_video_for_chatgpt(
         "可附 file_name 與 mime_type。伺服器下載、驗證並分段後，呼叫 analyze_prepared_video"
         "取得語音與畫面證據，再由 ChatGPT 整理；可選擇存到已設定的 Google Drive。"
         "建議 background=true；同步呼叫忙碌時會自動排隊，收到 queued 請使用 get_video_job 輪詢；widget 會自動啟動分析，請勿重複呼叫。"
+        "分析完成後 widget 會自動送出一次整理要求；在那之前不要只根據檔名或 metadata 撰寫內容摘要。"
     ),
     annotations=types.ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                      idempotentHint=True, openWorldHint=True),

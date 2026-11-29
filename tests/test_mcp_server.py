@@ -582,6 +582,10 @@ class MCPValidationTests(unittest.TestCase):
         self.assertEqual(result.structuredContent["segments"][0]["filename"], "segment_000.mp4")
         self.assertIn("自動同時啟動分析與 Drive 上傳", result.content[0].text)
         self.assertNotIn("先完成檔案交接", result.content[0].text)
+        # The model must wait for the widget's follow-up instead of summarising the caption.
+        self.assertIn("自動送出一次整理要求", result.content[0].text)
+        self.assertIn("不要只根據標題", result.content[0].text)
+        self.assertIn("get_prepared_video", result.content[0].text)
 
 
 if __name__ == "__main__":
