@@ -1,0 +1,2587 @@
+{
+  "protocol": "offline-rescan/1",
+  "python": "3.12.13",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "pipeline_sha256": "0a384c57258f09689589b7a43b28bc43836539486ae97ee68a6daabf321d46c7",
+  "calibration_rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+  "case_count": 16,
+  "real_provider_calls": 0,
+  "external_cost_usd": 0,
+  "current_pipeline_semantic_metrics": null,
+  "cases": [
+    {
+      "task": {
+        "id": "warning-2s",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          37,
+          39
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          37.0,
+          38.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [
+          37.0,
+          38.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 2425.981,
+      "local_answer_status": "MARKER_PRESENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "fbd2657fbc9beac2bbb2879705e92d29702ef9d997142d2e2475d6c25bf346c7",
+      "manifest": {
+        "source_sha256": "faf6297f34832c470305880bf9f34f3fac0345ce6936ba5a9bb2990cd0b9c2b5",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "e42d946a3bf0af2089f0a6453a28408a1b0e837d2e7e1ecdbcd10288292e0a80",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": [
+          34,
+          42
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 34.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "5ed1d21143a2f49482da03b218026fda5bb93271ec8bba706c2016c0d964c3bc"
+          },
+          {
+            "source_sec": 35.0,
+            "rgb_sha256": "13e9e99d4c7f69d2b350d19f8d5d5bb5c8b53a3733fe9f46ceb69168fbfdc226",
+            "bytes": 9216,
+            "evidence_id": "b17aad46eb0b14aaef6bd6937cfc2b4cb04fb503a30dce5e1867d0355d6ac739"
+          },
+          {
+            "source_sec": 36.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "c2eb8ed44442c0bcdf8a28263dba08f924d952626d71d1753bd984ebb3a26745"
+          },
+          {
+            "source_sec": 37.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "6c3b4728a81dc918fc06c798d47e133301f6c8745bd873e2f8e16f2b71b37730"
+          },
+          {
+            "source_sec": 38.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "94239ce08d7fc95dc5e26d36d746a783e1d020970599c9ad31a5c93d0ed1ac20"
+          },
+          {
+            "source_sec": 39.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "400c06515db2cf57a21ba347248e5e548b5f55d26c1a71c02d13d9c9f4cf1cf8"
+          },
+          {
+            "source_sec": 40.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "acadc9da28f30f2aea34bbf3a4ee307f3f16d65bd8ab4facbfb86f6de48a623c"
+          },
+          {
+            "source_sec": 41.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "98434796118d90c239b4ccf0bc6ed3a6527bfea4c63a01583d6c830b7014555a"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "slide-number-5s",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          53,
+          58
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          53.0,
+          54.0,
+          55.0,
+          56.0,
+          57.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [
+          53.0,
+          54.0,
+          55.0,
+          56.0,
+          57.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 1675.805,
+      "local_answer_status": "MARKER_PRESENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "de1364a1379c6bcb485035ee825f6b8c1a95b954a0b1be0ba45408be82167941",
+      "manifest": {
+        "source_sha256": "2b166606952893a18e7570816458fdc86c0b8bac31d40afb4a12bef46775f665",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "c14df820b311232d349ef3f5229ca4a95275197be0f1775c3c63c181fd533dbe",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          51,
+          59
+        ],
+        "selected_sec": [
+          51,
+          59
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 51.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "e6bb2681f4abdae42eef07c19dd49d2db5d1545282b9024e777cc41695e86924"
+          },
+          {
+            "source_sec": 52.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "3adc704b6716386768b1d9d3c5f25d0f07aca26dbefc22feaefb203db3ff62ab"
+          },
+          {
+            "source_sec": 53.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "9132b9a65e838a2320f8b35974bd0c7cbfa8cedae742cd6f3e5930222c5f989b"
+          },
+          {
+            "source_sec": 54.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "d71e6436a38ef3154ebebc2680c7c30eaa25e626886ac60c5fdf79dd5c180877"
+          },
+          {
+            "source_sec": 55.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "65ce70372b028120df854c109d44609e5ffbd304d28b1ee095deffb1db73a871"
+          },
+          {
+            "source_sec": 56.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "d4efdf160841189fb5191df4396db2ed5176e745fcd4bb25d589a419854e9d94"
+          },
+          {
+            "source_sec": 57.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "0da5dc03593f8d39c5de5a6f5bdda16738d7fa661b3e1e973e7d577250e2e0b8"
+          },
+          {
+            "source_sec": 58.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "6df084b279acf71b02aadcd8fe3d0403be14e11d7c9caf8c74a59615fed50f95"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "gesture-1s",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          14.4,
+          15.4
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          15.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [
+          15.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 1345.982,
+      "local_answer_status": "MARKER_PRESENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "d0cc0e789aab7b060dec54dcaaf9f311d57752e20f6b801482b8587386bf3d1c",
+      "manifest": {
+        "source_sha256": "646b9d80f8ca63816143b4f23ced53e2daba3b6adcb3681b041308a5657a93c2",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "7b1ecbb52f4de8b1b708f034b375d22e4df803ba4631ae37812481de48dd61ad",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          12,
+          20
+        ],
+        "selected_sec": [
+          12,
+          20
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 12.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "0cbf7f1189b0d7b357d4ccc73f4d754cbb0719ee5f4415250938ba5fae518303"
+          },
+          {
+            "source_sec": 13.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "c8b246d350120ffad9fb1fc8b0871a8f2fd9d282024142854c563f7e9e18a76a"
+          },
+          {
+            "source_sec": 14.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "e6d8edac5af48c694b12697256c8d7d6f397f7ef63853ddd7e73ed4632c8ca6b"
+          },
+          {
+            "source_sec": 15.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "9b4526ca3ec89c27586d8f60de59b5074324d36846173141ce5d78fe53e98dcc"
+          },
+          {
+            "source_sec": 16.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "b04b0eb0882c817b1f2e321c363a2f4b258b7be724135813b8d77c61e129e959"
+          },
+          {
+            "source_sec": 17.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "a7b380069c8ced9eea8030353679d2a39a42636fbff7b1437c6c9df12e309478"
+          },
+          {
+            "source_sec": 18.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "969b64688731b0e270805701c7d08e5030c6ec43f0b0115f8dbfdf0d8a57939f"
+          },
+          {
+            "source_sec": 19.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "c082dba05035eaab4daad3a9b64b0a32276a2364fe937817c0e5344a4a0e8582"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "half-open-endpoint",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          42,
+          44
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          42.0,
+          43.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 1654.752,
+      "local_answer_status": "INSUFFICIENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "77edb98a8294c28d721137e460af3e2e222df7af073b9095457b8e3fedf3867a",
+      "manifest": {
+        "source_sha256": "8d660d13889f08f46fd04dac51a605f7967f00dfd9ed28369311369333950928",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "2c890700749e2c3417e549ecde182721460b5ba61174bea853b576d273b39d5a",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": [
+          34,
+          42
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 34.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "47b609964ec8c31d2ae93fa1e340fd12a2393a5c8fa27b619eaa51a0d28a0b0f"
+          },
+          {
+            "source_sec": 35.0,
+            "rgb_sha256": "13e9e99d4c7f69d2b350d19f8d5d5bb5c8b53a3733fe9f46ceb69168fbfdc226",
+            "bytes": 9216,
+            "evidence_id": "f880db83eaad94e6cf9907617508be7ce409cb4d0b9b0a4c53fab47d26c060f9"
+          },
+          {
+            "source_sec": 36.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "974fc958b8b6311c053ded231696d87ab77a0fced681907d09f38ba6ccdf27d2"
+          },
+          {
+            "source_sec": 37.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "386b2f619344966a96d7fef52860688b37c1e50d4dad9362a6c6fcfb50a6632b"
+          },
+          {
+            "source_sec": 38.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "0515445befb143bc9fe38a7dfc2fd2537c8d1a69d791385139abe1786a582057"
+          },
+          {
+            "source_sec": 39.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "76e6eea004d2f100940b85015f8799e0309a22aa4216516c47b5b7b2839e47d7"
+          },
+          {
+            "source_sec": 40.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "effdefede9226ad7400ab5feb53f38ab4fbdca779d30fcf5e2cce41e71cbf949"
+          },
+          {
+            "source_sec": 41.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "7f65162e9d7df6f1f8cc2718afaa1b7df1dc34b9dfc76609d2270ce83a3d81a2"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "spoken-only",
+        "kind": "audio"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [],
+      "authored_transcript": "10",
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 0
+      },
+      "local_attempts": 0,
+      "local_ms": 0.07,
+      "local_answer_status": "BASELINE_ONLY",
+      "decoded_frame_matches": 0,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "7766a8d8d81c775c532f2fa8c8c1b605e442571b28ea2ed06f5a3dc0742c531d",
+      "manifest": {
+        "source_sha256": "928589d5a0a3ab5c7ad6494a8e81d24e533365c84d1b8aa0e6023dccf9b39524",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "2a6a6df8ab41ff77aaa611eb46f95fbe5b9c006e9972cf8a9f518ecc981dc4bf",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": null,
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "SKIPPED",
+        "reason": "audio",
+        "degraded": false,
+        "frames": []
+      }
+    },
+    {
+      "task": {
+        "id": "contradiction",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          37,
+          39
+        ]
+      ],
+      "authored_transcript": "10",
+      "visual_label_for_contradiction_marker": "12",
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          37.0,
+          38.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [
+          37.0,
+          38.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 1426.774,
+      "local_answer_status": "MARKER_PRESENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "3b21bc9c7735ff912ee40beb3e49e8479698bc09c71e5b288d17c31697d0968d",
+      "manifest": {
+        "source_sha256": "faf6297f34832c470305880bf9f34f3fac0345ce6936ba5a9bb2990cd0b9c2b5",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "7862927c27fb515b001f1261cf2f5eda5ac28265d7cc1726386d713a9f772715",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": [
+          34,
+          42
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 34.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "5ed1d21143a2f49482da03b218026fda5bb93271ec8bba706c2016c0d964c3bc"
+          },
+          {
+            "source_sec": 35.0,
+            "rgb_sha256": "13e9e99d4c7f69d2b350d19f8d5d5bb5c8b53a3733fe9f46ceb69168fbfdc226",
+            "bytes": 9216,
+            "evidence_id": "b17aad46eb0b14aaef6bd6937cfc2b4cb04fb503a30dce5e1867d0355d6ac739"
+          },
+          {
+            "source_sec": 36.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "c2eb8ed44442c0bcdf8a28263dba08f924d952626d71d1753bd984ebb3a26745"
+          },
+          {
+            "source_sec": 37.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "6c3b4728a81dc918fc06c798d47e133301f6c8745bd873e2f8e16f2b71b37730"
+          },
+          {
+            "source_sec": 38.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "94239ce08d7fc95dc5e26d36d746a783e1d020970599c9ad31a5c93d0ed1ac20"
+          },
+          {
+            "source_sec": 39.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "400c06515db2cf57a21ba347248e5e548b5f55d26c1a71c02d13d9c9f4cf1cf8"
+          },
+          {
+            "source_sec": 40.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "acadc9da28f30f2aea34bbf3a4ee307f3f16d65bd8ab4facbfb86f6de48a623c"
+          },
+          {
+            "source_sec": 41.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "98434796118d90c239b4ccf0bc6ed3a6527bfea4c63a01583d6c830b7014555a"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "long-ui-step",
+        "kind": "visual"
+      },
+      "duration_sec": 1800,
+      "authored_visual_windows_sec": [
+        [
+          1507,
+          1509
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 125,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 150,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 175,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 200,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 225,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 250,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 275,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 300,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 325,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 350,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 375,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 400,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 425,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 450,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 475,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 500,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 525,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 550,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 575,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 600,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 625,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 650,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 675,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 700,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 725,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 750,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 775,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 800,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 825,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 850,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 875,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 900,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 925,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 950,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 975,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1000,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1025,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1050,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1075,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1125,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1150,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1175,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1200,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1225,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1250,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1275,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1300,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1325,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1350,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1375,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1400,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1425,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1450,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1475,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1500,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1525,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1550,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1575,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1600,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1625,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1650,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1675,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1700,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1725,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1750,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 1775,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 60
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          1507.0,
+          1508.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 1800
+      },
+      "local_marker_score": {
+        "marker_timestamps": [
+          1507.0,
+          1508.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 968.366,
+      "local_answer_status": "MARKER_PRESENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "34cd38177be3b31aa22db3f9f6348e14ee1da02531043365821be8ca130ca244",
+      "repeat_manifest_sha256": "795d089532f95ea70a6bc704146dbfab33a4535114d84752b10e94a9dc2d8fd4",
+      "manifest": {
+        "source_sha256": "9ba461899dd7eddac1c1d73080f85e5e47f17fdb6dd66c0574cc618d2eaf681d",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "d89a295882a548b4ef69ccb7e5d9d0c20104f83af45883c2461f2d47dcf240f2",
+        "baseline_sha256": "34cd38177be3b31aa22db3f9f6348e14ee1da02531043365821be8ca130ca244",
+        "candidate_sec": [
+          1504,
+          1512
+        ],
+        "selected_sec": [
+          1504,
+          1512
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 1504.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "531ddc7f7d2f0156c29ad58ad43ed40aa8fadfc7075ed9ddadd63ee595f6461b"
+          },
+          {
+            "source_sec": 1505.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "7ce8189bde159bae6a29ac44ac960669aeb631e813608b3fd51d0af3d1cf82ad"
+          },
+          {
+            "source_sec": 1506.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "9ea15eb0c6c9d26b57e81e8ce321d9d9edce011a1326cf8011fa9a83cf5581d2"
+          },
+          {
+            "source_sec": 1507.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "bf9863ed4549f37e87972d6089f7040b84c805089655a0d4fdaafd0e97cf97d1"
+          },
+          {
+            "source_sec": 1508.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "095abe8b6dfb93359f2c465e3102d9361dbf9c936ccb26fce53869afb50db0bb"
+          },
+          {
+            "source_sec": 1509.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "43ee66cd26111393627ba3fb3ded8862c34b506d889abc96b7eb442f838b7679"
+          },
+          {
+            "source_sec": 1510.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "4d45c722fde7cc2af485f8574437abdfdc4ac5047431e67a6d78bc09136d3dbb"
+          },
+          {
+            "source_sec": 1511.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "2eafaad0c5ec088084a0da1e05b52f2cd39aaa5a897dcae9fc3173c8a782f701"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "broad-summary",
+        "kind": "broad"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          10,
+          11
+        ],
+        [
+          75,
+          77
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          10.0,
+          75.0,
+          76.0
+        ],
+        "windows_hit": 2,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 0
+      },
+      "local_attempts": 0,
+      "local_ms": 0.125,
+      "local_answer_status": "BASELINE_ONLY",
+      "decoded_frame_matches": 0,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "33539f86def2e12e369193a9d864be6ac935af2b93e21aacd71808135fc8167b",
+      "manifest": {
+        "source_sha256": "dedf71a1d3efad7dad4547ea7f08b278ff2b1412e20b439337993659e4743eed",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "4256cc9d51eda6cf95b6c7dd62a3cf27eaba93426621693f1f09ce0feb8f3771",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": null,
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "SKIPPED",
+        "reason": "broad",
+        "degraded": false,
+        "frames": []
+      }
+    },
+    {
+      "task": {
+        "id": "no-visual-answer",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 279.435,
+      "local_answer_status": "INSUFFICIENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "f37c488009b8e3862b5160b696d2389a0cf3a25f59ee2b23f6651283b4d378e6",
+      "manifest": {
+        "source_sha256": "928589d5a0a3ab5c7ad6494a8e81d24e533365c84d1b8aa0e6023dccf9b39524",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "94af3a4bfe8721bc8536c0b30c4fd006c6e6a2375826fce3926fc7295b512e04",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": [
+          34,
+          42
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 34.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "c112955001b2e695fa78cf03a1c8480c55aa245306ecdf727e8578bcf333519f"
+          },
+          {
+            "source_sec": 35.0,
+            "rgb_sha256": "13e9e99d4c7f69d2b350d19f8d5d5bb5c8b53a3733fe9f46ceb69168fbfdc226",
+            "bytes": 9216,
+            "evidence_id": "6bf6aeb4bcd94b71af96840e6a95fb271d5883dcc64d2ddbbca71e2aa3501f34"
+          },
+          {
+            "source_sec": 36.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "b9e52c88721cfa4265f15f462499444eab04337caa5a1660c4bb7136c577962b"
+          },
+          {
+            "source_sec": 37.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "89a3dda495c2ef9b0dc04eabfb76514afa7dc6b690f674648236d92bb8bed5a2"
+          },
+          {
+            "source_sec": 38.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "6c19750fb3314f45a18a150de5928f126dbec8bb907713559ca29fc70ec4371b"
+          },
+          {
+            "source_sec": 39.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "b86bfe2b53163e71748bd11d3478dab727057a50ce6a10ac8327a60b2c66f3f4"
+          },
+          {
+            "source_sec": 40.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "a64c38ddbd1bc205364a13d12ef30fe5ef68f106b972526110739d00b95dc590"
+          },
+          {
+            "source_sec": 41.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "f7b774d82902291998e0ad59cb2436e7a3e0501c93cde7ce7f4c58266ebef5e1"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "two-matching-events",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          37,
+          39
+        ],
+        [
+          69,
+          71
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          37.0,
+          38.0,
+          69.0,
+          70.0
+        ],
+        "windows_hit": 2,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [
+          37.0,
+          38.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 452.104,
+      "local_answer_status": "MARKER_PRESENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "6f6bf9ee656ce99541e25381d0cf39c5d73d80380d0ecbe8a3f7ecc7dfce33e4",
+      "manifest": {
+        "source_sha256": "ab90bca1dffd535fa8d4820b39e890e6ffc829ee06a3c7908a1e388ba7cd1b21",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "4173e9cfc06a696c8830e9aa7795f39440a7a20a7fc18a9d4fe42154cb32ab34",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": [
+          34,
+          42
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 34.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "3429db1bb119214b7f741796f722948af34036c035e8a5ac1bdb39104220f380"
+          },
+          {
+            "source_sec": 35.0,
+            "rgb_sha256": "13e9e99d4c7f69d2b350d19f8d5d5bb5c8b53a3733fe9f46ceb69168fbfdc226",
+            "bytes": 9216,
+            "evidence_id": "f198a6a1259add3bf2430fbb5fc0453a61500aa6a58c6cc22a13a7628e659a26"
+          },
+          {
+            "source_sec": 36.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "2e9aadddbb5458234abf6d871080b802e88c7c5545268a9fb53b26d35e487f2e"
+          },
+          {
+            "source_sec": 37.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "0b1cdcccce7cca1e715f13119539c31dc66dbd78bbf87622bd575da2784bb9e5"
+          },
+          {
+            "source_sec": 38.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "624e72198226f57d0d77124bfb9c32077c3a90254bfdb88d673e3141f55530cb"
+          },
+          {
+            "source_sec": 39.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "e0644bfa50d9ee59dde8b209604b79bb3127be8a47fe75612e5212c789a01b34"
+          },
+          {
+            "source_sec": 40.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "1496ed0eea0962a1d82543014dda5057029e5950d0ba0456810e8aa6ec507acf"
+          },
+          {
+            "source_sec": 41.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "d6485c9cbf5fe75bd70582a3c088730e714a50062b11e0cd48c06c0156058743"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "wrong-nearby-event",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          47,
+          49
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          47.0,
+          48.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 829.958,
+      "local_answer_status": "INSUFFICIENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "d129abfcc724f6906987dbb6eafccfd80b01fbfb7690925f8bb082b014803ca8",
+      "manifest": {
+        "source_sha256": "89d0e61e3920be46b691f090b4a06c7601146b33af603af687be72d6bddf6009",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "02f5a4261875fcf0ea07cc2770759af44fbbb6e3b60f4d1c7a2e60f2dc386fea",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": [
+          34,
+          42
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 34.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "07b872a19ee4ad4000f5bbaab6741acf0094b5818c3ef58895b68ef5365b0dee"
+          },
+          {
+            "source_sec": 35.0,
+            "rgb_sha256": "13e9e99d4c7f69d2b350d19f8d5d5bb5c8b53a3733fe9f46ceb69168fbfdc226",
+            "bytes": 9216,
+            "evidence_id": "154b706f9e6f1f506e73a2fab5b694e15fbf39b5009902bd8039df75508a3b99"
+          },
+          {
+            "source_sec": 36.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "ef9b999024ea6e558a56f9c8fc2fcfdc2d58ed00f2551f081a02c7cd16f888a8"
+          },
+          {
+            "source_sec": 37.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "e3c92bc048b93215751b40ec4a7568e34683ecec58d176b98ef7074b8cd450ef"
+          },
+          {
+            "source_sec": 38.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "b2cf91d4f442ba17c495ad0ff0119ed38114d25d1250b2cc375dbc8c52732ab9"
+          },
+          {
+            "source_sec": 39.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "2849ef51f6a4fd4adcaa906a0d36f0199492002e05909e64a3ec6ddcfc043c0d"
+          },
+          {
+            "source_sec": 40.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "6ebde64e6d0449fa14ad72b6ecdb855d3209520ac0697d6c14acf6defce4e196"
+          },
+          {
+            "source_sec": 41.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "0819c6e5bb43c5e8633ef3a8e6b98aa740b79f50f142678b3717fe64c1cde163"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "ocr-readable-proxy",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          27,
+          29
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          27.0,
+          28.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [
+          27.0,
+          28.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 8
+      },
+      "local_attempts": 1,
+      "local_ms": 702.92,
+      "local_answer_status": "MARKER_PRESENT",
+      "decoded_frame_matches": 8,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "49856845424c71ee648f7201cbeed4d008137ea0467f65030b3891b05ae777ac",
+      "manifest": {
+        "source_sha256": "93e036009ccb902f87d6ae550b8bb04b214080ad3c073a0d926b1e7cdb1dee14",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "654f12e6cb7539216cfb56c5d3713de6401a9fcf1e256b936e8fce8771b2194f",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          24,
+          32
+        ],
+        "selected_sec": [
+          24,
+          32
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "EXTRACTED",
+        "reason": "time_candidate",
+        "degraded": false,
+        "frames": [
+          {
+            "source_sec": 24.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "d6ec883dc89fe71ab0d57fdeaea674f0f8cc28d14ec7ed37e780237f00c43510"
+          },
+          {
+            "source_sec": 25.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "7911c7c70ed86dd9f8273b0f9ad9c2aec7d305570b5530b3d25f3a982409255d"
+          },
+          {
+            "source_sec": 26.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "f76b3bec37268a29dc18345c404b18130c8e1b6e055b8cfb31697452e72ef695"
+          },
+          {
+            "source_sec": 27.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "03d969f63a5cf0ae1bfd6cb7e9f4e1ba00507564a11e319bfd9202fc19f83223"
+          },
+          {
+            "source_sec": 28.0,
+            "rgb_sha256": "902e103e1552c8eed86e46cba2b01c4a339e894e927d9e5bfcaf267c03e50fa0",
+            "bytes": 9216,
+            "evidence_id": "668b569df8f7be3d6f6fb7471fda2e63aaa2f1a9cf5cd27203661f4a8037feb7"
+          },
+          {
+            "source_sec": 29.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "c9753126b25bf51691b3c8682ddc898141defa7332777c5e575685f5d977323e"
+          },
+          {
+            "source_sec": 30.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "3a2619096da46fd82582d49d283ff81043a7e276a2181c14f0888136d679833d"
+          },
+          {
+            "source_sec": 31.0,
+            "rgb_sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+            "bytes": 9216,
+            "evidence_id": "bff99faa4be8f2309e657dc3e10d3d2e83f258ab359bfe7b03fa519f74e6079b"
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "missing-candidate",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          37,
+          39
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          37.0,
+          38.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 0
+      },
+      "local_attempts": 0,
+      "local_ms": 0.047,
+      "local_answer_status": "INSUFFICIENT",
+      "decoded_frame_matches": 0,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "99ebc00550f178f78c2a6a420039b96298f35ad1b56264ac3f36bdcf76ea004b",
+      "manifest": {
+        "source_sha256": "faf6297f34832c470305880bf9f34f3fac0345ce6936ba5a9bb2990cd0b9c2b5",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "b53c23e02fb1ef8021af27dee3d77ecf0b4cf06d45fe86121297f6ae4e2d06c8",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": null,
+        "selected_sec": null,
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "INSUFFICIENT",
+        "reason": "missing_candidate",
+        "degraded": false,
+        "frames": []
+      }
+    },
+    {
+      "task": {
+        "id": "oversized-candidate",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          37,
+          39
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          37.0,
+          38.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 0
+      },
+      "local_attempts": 0,
+      "local_ms": 0.091,
+      "local_answer_status": "INSUFFICIENT",
+      "decoded_frame_matches": 0,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "386222a55a08326a64844fe356e18dac2515e96aaca271fc926f69ae001f106b",
+      "manifest": {
+        "source_sha256": "faf6297f34832c470305880bf9f34f3fac0345ce6936ba5a9bb2990cd0b9c2b5",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "8c40dd62be55f720d8925cb637966d0cb43f3bd5a7aaf5d5c1d5ad2fbca5b2eb",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          0,
+          120
+        ],
+        "selected_sec": null,
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "INSUFFICIENT",
+        "reason": "interval_out_of_bounds",
+        "degraded": false,
+        "frames": []
+      }
+    },
+    {
+      "task": {
+        "id": "extractor-timeout",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          37,
+          39
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          37.0,
+          38.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 0
+      },
+      "local_attempts": 1,
+      "local_ms": 0.062,
+      "local_answer_status": "DEGRADED",
+      "decoded_frame_matches": 0,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "9e0992ffc19ff61fd57e4f2a3ae38d4166d4e894f8adbf6149bc64d9401e1f91",
+      "manifest": {
+        "source_sha256": "faf6297f34832c470305880bf9f34f3fac0345ce6936ba5a9bb2990cd0b9c2b5",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "b48ae801f63cb596cb38981a22fdc106df5f1e24a172fd5836a51cc2d2dd22ae",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": [
+          34,
+          42
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "FAILED",
+        "reason": "TimeoutExpired",
+        "degraded": true,
+        "frames": []
+      }
+    },
+    {
+      "task": {
+        "id": "extractor-error",
+        "kind": "visual"
+      },
+      "duration_sec": 120,
+      "authored_visual_windows_sec": [
+        [
+          37,
+          39
+        ]
+      ],
+      "authored_transcript": null,
+      "visual_label_for_contradiction_marker": null,
+      "mock_baseline": [
+        {
+          "timestamp": 0,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 25,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 50,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 75,
+          "timestamp_reliable": true,
+          "label": "generic"
+        },
+        {
+          "timestamp": 100,
+          "timestamp_reliable": true,
+          "label": "generic"
+        }
+      ],
+      "current_gap_predicate": {
+        "original": [],
+        "drop_25s_event": [
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "legacy_30s_control": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 4
+      },
+      "dense_1fps_control": {
+        "marker_timestamps": [
+          37.0,
+          38.0
+        ],
+        "windows_hit": 1,
+        "false_support": [],
+        "frame_count": 120
+      },
+      "local_marker_score": {
+        "marker_timestamps": [],
+        "windows_hit": 0,
+        "false_support": [],
+        "frame_count": 0
+      },
+      "local_attempts": 1,
+      "local_ms": 0.125,
+      "local_answer_status": "DEGRADED",
+      "decoded_frame_matches": 0,
+      "baseline_sha256_after": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+      "repeat_manifest_sha256": "9adf792bff73b56a510f91d6fb9322d5525d187caa5d25646be06244146c5388",
+      "manifest": {
+        "source_sha256": "faf6297f34832c470305880bf9f34f3fac0345ce6936ba5a9bb2990cd0b9c2b5",
+        "analysis_revision": "b561a7bc7c6d330a0fd005ea222237fdd9ecbf52",
+        "task_sha256": "5431516f587cbdbc419a1b559a2dd29763af65fec059092a0326667a18086fdf",
+        "baseline_sha256": "a33a630d7eaecfec8eb2dbf468201d79554bfeecacb20be9d8e2ded752dd1a9d",
+        "candidate_sec": [
+          34,
+          42
+        ],
+        "selected_sec": [
+          34,
+          42
+        ],
+        "policy": {
+          "version": "offline-rescan/1",
+          "min_seconds": 1,
+          "max_seconds": 8,
+          "max_frames": 8,
+          "output_fps": 1,
+          "max_extractions": 1,
+          "timeout_seconds": 15,
+          "provider_attempts": 0,
+          "provider_usd": 0
+        },
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "modality": "visual",
+        "status": "FAILED",
+        "reason": "CalledProcessError",
+        "degraded": true,
+        "frames": []
+      }
+    }
+  ]
+}
