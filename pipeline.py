@@ -5840,6 +5840,17 @@ def library_read_connection(root: Path) -> sqlite3.Connection:
         raise
 
 
+_CATEGORY_MEMBERSHIP_SQL = """
+EXISTS (
+    SELECT 1 FROM json_each(
+        CASE WHEN json_valid(videos.categories) THEN
+            CASE WHEN json_type(videos.categories) = 'array' THEN videos.categories END
+        END
+    ) WHERE type = 'text' AND value = ?
+)
+"""
+
+
 def library_filter_sql(filters: dict[str, str] | None = None, *, events: bool = False) -> tuple[str, list[Any]]:
     """The CLI and Dashboard share exact categories and parameterized filters."""
     if filters is not None and not isinstance(filters, dict):
@@ -5859,7 +5870,7 @@ def library_filter_sql(filters: dict[str, str] | None = None, *, events: bool = 
             clauses.append(column + "=?")
         values.append(filters[field])
     if "category" in filters:
-        clauses.append("EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(videos.categories) THEN videos.categories ELSE '[]' END) WHERE value=?)")
+        clauses.append(_CATEGORY_MEMBERSHIP_SQL)
         values.append(filters["category"])
     date_field = filters.get("date_field", "first_completed_at")
     if date_field not in {"first_completed_at", "published_at"}:
@@ -5961,8 +5972,7 @@ def _search_parts(connection: sqlite3.Connection, filters: SearchFilter, *, date
         clauses.append("events.job != ?")
         params.append(filters.exclude_job)
     if filters.category:
-        clauses.append("EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(videos.categories) "
-                       "THEN videos.categories ELSE '[]' END) WHERE value = ?)")
+        clauses.append(_CATEGORY_MEMBERSHIP_SQL)
         params.append(filters.category)
     date_column = "videos.indexed_at" if filters.date_field == "indexed_at" else "m." + filters.date_field
     date_clauses = []
