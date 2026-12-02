@@ -59,6 +59,16 @@ python -X utf8 -B docs/research/issue-10-rescan-spike.py ../issue10-replay > ../
 | Gemini canary | 本輪無 canary。若獲授權，採同一份凍結影片、題目與 gold，在同 provider 同 model/版本下對照 static/agentic；記錄 JSON/schema failure、失敗／重試、時間、用量與實付或未知費用。若無逐影格 receipt，標註供應商管理，且該組無法通過逐影格重播。 |
 | 決策 | **NARROW / NEEDS_OWNER_DECISION**。可定位的短暫視覺事實值得繼續驗證；純語音、全片摘要、沒有候選、來源已失效、候選互相矛盾，維持現有證據或請使用者定位。 |
 
+## 本機人工覆核入口
+
+取得可信的短時間候選後，可用現成 MP4 抽取影格。 `--start` 及 `--end` 使用原片的 presentation timeline，區間為 1 至 8 秒，包含起點、排除終點。
+
+~~~powershell
+python -X utf8 -B visual_rescan.py <原片.mp4> <新的輸出目錄> --revision <分析版本> --start 34 --end 42
+~~~
+
+`rescan.json` 記錄來源 SHA-256、呼叫者提供的分析版本、視訊 stream、各 PNG 雜湊、原始 PTS／time base 與抽取契約。最多輸出 8 張、FFmpeg／FFprobe 共用 15 秒程序預算。輸出目錄須為新目錄。工具只供人工檢視短窗，沒有供應商請求，不覆寫管線的既有產物。影格取得成功後仍須由閱片者確認是否支持主張。
+
 ## 擁有者的分岔決策
 
 1. **只要能重找畫面。** 由擁有者挑 16 支可重製原片（UI、投影片、短動作、聲畫混合各 4 支），兩名標註者先看來源，獨立凍結每片至少兩題可視覺驗證的任務、一題純語音／無答案，另加 broad control。每題記來源 hash、時間窗、答案及 modality，保留共識前分歧。用既有 canonical 產物（有合法來源及版本時）配對「引用或人工 seek」與「同一資料 + 本機有界影格清單」。記錄人工找到答案的時間、中位／尾端延遲、候選是否命中、錯誤支持、粗定位與精確定位的差距。若這個流程已足夠，維持手動／引用流程。
