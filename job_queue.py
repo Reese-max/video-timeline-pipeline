@@ -537,12 +537,13 @@ class JobQueue:
                 process.stdin.write(b"1")
                 process.stdin.flush()
             while process.poll() is None:
+                # A report can be cancelled and requeued under the same ID between polls.
                 status = self._row(operation_id)["status"]
-                if status == "cancelled" or self._stop.is_set() or time.time() >= deadline:
+                if status != "running" or self._stop.is_set() or time.time() >= deadline:
                     break
                 self._stop.wait(.1)
             current = self._row(operation_id)["status"]
-            if current == "cancelled": return
+            if current != "running": return
             result = None
             if self._stop.is_set():
                 status, error = ("interrupted" if row["operation"] in {"drive", "report"} else "queued"), "service_stopped"
