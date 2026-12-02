@@ -79,7 +79,7 @@ class ProtocolSmokeTests(unittest.TestCase):
                     self.assertEqual([item['uri'] for item in resources], [server.UI_URI, *server.LEGACY_UI_URIS])
                     for number, legacy in enumerate(server.LEGACY_UI_URIS, 5):
                         self.assertEqual(call('resources/read', {'uri': legacy}, number)['contents'][0]['text'], contents[0]['text'])
-                    self.assertEqual([uri.split('/')[-1].split('-')[0] for uri in server.LEGACY_UI_URIS], ['v21', 'v22'])
+                    self.assertEqual([uri.split('/')[-1].split('-')[0] for uri in server.LEGACY_UI_URIS], ['v22', 'v23'])
                     self.assertEqual(tools['prepare_video_for_chatgpt']['_meta']['openai/outputTemplate'], server.UI_URI)
                     health = client.get('/health').json()
                     deadline = time.monotonic() + 3
@@ -92,9 +92,9 @@ class ProtocolSmokeTests(unittest.TestCase):
                     self.assertFalse(health['writer_busy'])
                     self.assertFalse(health['deployment_draining'])
                     self.assertEqual(health['runtime_sha256'], server.RUNTIME_SHA256)
-                    self.assertEqual(health['version'], 23)
-                    self.assertIn('/v23-', str(resource['uri']))
-                    self.assertIn('version: "23"', contents[0]['text'])
+                    self.assertEqual(health['version'], 24)
+                    self.assertIn('/v24-', str(resource['uri']))
+                    self.assertIn('version: "24"', contents[0]['text'])
                 finally:
                     if server._QUEUE is not None:
                         server._QUEUE.close()

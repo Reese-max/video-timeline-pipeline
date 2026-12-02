@@ -216,8 +216,11 @@ let data = null, analysisResult = null, activeOperation = null, driveOperation =
 let driveActing = false, driveConfigured = true, autoStartArmed = false, closed = false;
 // 同一 job 在此介面生命週期只自動啟動一次；重複 prepare 或失敗後改走手動按鈕（送出冪等由伺服器去重）。
 const autoStartedJobs = new Set();
-// Only the analysis this widget started on its own may send the summary request; manual retries never do.
-let autoAnalysisOperationId = null;
+// The summary request goes out on its own only for an analysis this instance auto-started or watched
+// finish live; ChatGPT remounts the widget mid-analysis, so in-memory auto-start alone is not enough.
+let autoAnalysisOperationId = null, watchedAnalysisId = null;
+// shortcut: manual starts/resumes live in memory, so a remount mid-retry may still hand the result over; persist if that matters.
+const manualAnalyses = new Set();
 // 首屏只放前 10 筆，避免 ChatGPT 內嵌卡被證據撐到好幾個螢幕高；「顯示更多」一次補 50 筆。
 const EVIDENCE_PAGE = 10, EVIDENCE_MORE = 50;
 let lastPersisted = "";
@@ -251,7 +254,8 @@ const safeURL = value => {
 const current = version => !closed && version === generation;
 function checkCurrent(version, epoch) { if (!current(version) || (epoch !== undefined && epoch !== libraryEpoch)) throw new Error("影片已切換或檔案已失效，忽略舊工作結果。"); }
 function status(message) { $("status").textContent = message; }
-function followUpKey() { return data?.job_id ? `${data.job_id}:${analysisResult?.cache_signature || analysisResult?.source_sha256 || "unverified"}` : ""; }
+// A partial result keeps its own receipt so a later complete retry of the same signature can still be handed over.
+function followUpKey() { return data?.job_id ? `${data.job_id}:${analysisResult?.cache_signature || analysisResult?.source_sha256 || "unverified"}${analysisResult?.status === "partial" ? ":partial" : ""}` : ""; }
 function buildState() {
   const state = {
       modelContent: data ? `目前影片「${data.title || "未命名"}」，job_id=${data.job_id}。${analysisResult ? "已有伺服器分析；需核對證據與缺漏。" : "尚未確認分析完成。"} Drive 上傳不表示已讀取原片。` : "影片背景工作尚在準備。",
@@ -298,7 +302,7 @@ function request(method, params) {
 function ensureBridge() {
   if (!bridgePromise) bridgePromise = request("ui/initialize", {
     protocolVersion: "2026-01-26", appCapabilities: {},
-    appInfo: { name: "video-timeline-pipeline", version: "23" },
+    appInfo: { name: "video-timeline-pipeline", version: "24" },
   }).then(result => {
     window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} }, "*");
     return result;
@@ -684,7 +688,7 @@ function acceptOperation(value, version, expectedKind, opts = {}) {
   if (value.job_id && data?.job_id && value.job_id !== data.job_id && value.operation !== "prepare") throw new Error("背景工作回傳工作不符。");
   activeOperation = value; restoredOperationId = value.operation_id;
   saveState(); showOperation();
-  if (isPending(value)) { schedulePoll(version, value.retry_after_seconds); return; }
+  if (isPending(value)) { if (value.operation === "analyze") watchedAnalysisId = value.operation_id; schedulePoll(version, value.retry_after_seconds); return; }
   stopPolling();
   if (value.status === "completed") {
     if (value.result_kind === "prepared") {
@@ -701,8 +705,10 @@ function acceptOperation(value, version, expectedKind, opts = {}) {
         ? "A 分析已完成；請以下方報告狀態確認 Drive 上傳與合併指令。"
         : "A 分析僅有部分結果，請先檢查品質與缺漏。");
       if (!opts.fromRestore) refreshReport(version);
-      // The model's turn has usually ended by now; hand it the evidence once (remounts never resend).
-      if (!opts.fromRestore && value.result?.status === "complete" && value.operation_id === autoAnalysisOperationId && !receipts[followUpKey()]) askChatGPT();
+      // The model's turn has usually ended by now; hand it the evidence once. Analyses already finished when
+      // restored and manual starts/resumes never send; the persisted receipt stops a remount from resending.
+      const watched = [autoAnalysisOperationId, watchedAnalysisId].includes(value.operation_id) && !manualAnalyses.has(value.operation_id);
+      if (!opts.fromRestore && watched && evidenceRows.length && !receipts[followUpKey()]) askChatGPT();
     }
     else if (value.result_kind === "report") refreshReport(version);
     else if (value.result_kind === "drive") applyDrive(value.result);
@@ -868,7 +874,7 @@ async function startOperation(kind) {
     const payload = await callTool(tool, { job_id: data.job_id, background: true }, version);
     checkCurrent(version);
     if (kind === "drive") adoptDriveOperation(payload, version);
-    else acceptOperation(payload, version, "analysis");
+    else { if (payload?.operation_id) manualAnalyses.add(payload.operation_id); acceptOperation(payload, version, "analysis"); }
   } catch (error) { if (current(version)) { uncertainStart = true; status(error.message + " 請先重新取得狀態；未自動重送工作。"); } }
   finally { if (current(version)) { acting = false; driveActing = false; updateButtons(); } }
 }
@@ -879,7 +885,11 @@ async function changeOperation(action) {
   acting = true;
   if (target.operation === "drive") stopDrivePolling(); else stopPolling();
   updateButtons();
-  try { acceptOperation(await callTool(action === "cancel" ? "cancel_video_job" : "resume_video_job", { operation_id: id }, version), version); }
+  try {
+    const payload = await callTool(action === "cancel" ? "cancel_video_job" : "resume_video_job", { operation_id: id }, version);
+    if (action === "resume" && payload?.operation_id) manualAnalyses.add(payload.operation_id);
+    acceptOperation(payload, version);
+  }
   catch (error) { if (current(version)) status(error.message + " 請重新取得伺服器狀態，確認工作是否已接受操作。"); }
   finally { if (current(version)) { acting = false; updateButtons(); } }
 }
