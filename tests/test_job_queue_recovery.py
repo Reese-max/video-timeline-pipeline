@@ -44,6 +44,40 @@ class JobQueueRecoveryTests(unittest.TestCase):
         self.assertIsNone(self.queue._process)
         self.assertEqual(self.queue.protected_job_ids(), set())
 
+    def test_cancel_and_resume_report_between_polls_stops_the_old_worker(self):
+        item = self.queue.submit("report", {"job_id": "0123456789ab"}, "0123456789ab")
+        operation_id = item["operation_id"]
+        process = Mock()
+        process.poll.return_value = None
+        transitions = []
+        running_at_cleanup = []
+
+        def between_polls(_seconds):
+            if transitions:
+                # Bound the test if the old worker is allowed to keep polling.
+                process.poll.return_value = 0
+                return
+            transitions.append(self.queue.cancel(operation_id))
+            transitions.append(self.queue.resume(operation_id))
+
+        def stop_worker(worker):
+            running_at_cleanup.append(worker.poll() is None)
+            return True
+
+        with (patch("job_queue.subprocess.Popen", return_value=process),
+              patch("job_queue.bind_windows_job"),
+              patch("job_queue.os.killpg", create=True),
+              patch("job_queue.stop_process_tree", side_effect=stop_worker) as stop,
+              patch.object(self.queue._stop, "wait", side_effect=between_polls)):
+            self.queue._execute(self.queue._row(operation_id))
+
+        self.assertEqual([item["status"] for item in transitions], ["cancelled", "queued"])
+        self.assertEqual(transitions[1]["operation_id"], operation_id)
+        stop.assert_called_once_with(process)
+        self.assertEqual(running_at_cleanup, [True])
+        self.assertEqual(self.queue.get(operation_id)["status"], "queued")
+        self.assertEqual(self.queue.get(operation_id)["attempts"], 1)
+
     def test_close_retains_lease_if_scheduler_has_not_stopped(self):
         lease = (self.queue.root / "fixture-ownership.lock").open("a+b")
         scheduler = Mock(spec=["join", "is_alive"])
