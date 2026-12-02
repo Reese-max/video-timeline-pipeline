@@ -2519,7 +2519,7 @@ def merge_caption_segments(
             and float(segment["start"]) - float(merged[-1]["end"]) <= max_gap
         ):
             merged[-1]["text"] += " " + text
-            merged[-1]["end"] = segment["end"]
+            merged[-1]["end"] = max(merged[-1]["end"], segment["end"], key=float)
         else:
             merged.append(dict(segment, text=text))
     return merged
