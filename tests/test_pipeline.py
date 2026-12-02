@@ -25,6 +25,22 @@ class SelfTestTests(unittest.TestCase):
         self.assertIn("self-test: OK", result.stdout)
 
 
+class CaptionMergeTests(unittest.TestCase):
+    def test_nested_caption_preserves_end_and_gap_for_following_caption(self) -> None:
+        segments = [
+            {"start": 0, "end": 10, "text": "outer", "chunk": 0},
+            {"start": 2, "end": 3, "text": "inner", "chunk": 0},
+            {"start": 11, "end": 12, "text": "following", "chunk": 0},
+        ]
+
+        self.assertEqual(pipeline.merge_caption_segments(segments[:2]), [
+            {"start": 0, "end": 10, "text": "outer inner", "chunk": 0},
+        ])
+        self.assertEqual(pipeline.merge_caption_segments(segments), [
+            {"start": 0, "end": 12, "text": "outer inner following", "chunk": 0},
+        ])
+
+
 class FrameSelectionTests(unittest.TestCase):
     def test_larger_budget_reuses_smaller_selection(self) -> None:
         eight = pipeline.limit_items(list(range(100)), 8)
