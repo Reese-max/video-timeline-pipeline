@@ -92,6 +92,44 @@ class RetrievalTests(unittest.TestCase):
             hits = pipeline.semantic_search(self.root, "同義詞", "", "fixture", 1, "local", filters=filters)
         self.assertEqual([h["job"] for h in hits], ["a"])
 
+    def test_category_filters_require_top_level_string_members(self):
+        self.embed()
+        category = "security"
+        array_text = json.dumps([category])
+        object_text = json.dumps({"label": category}, separators=(",", ":"))
+        cases = (
+            (category, json.dumps(category)),
+            (category, object_text),
+            (array_text, json.dumps([[category]])),
+            (object_text, "[" + object_text + "]"),
+            (category, json.dumps(["security news", "SECURITY", None, 1])),
+            (category, "[invalid"),
+            (category, None),
+        )
+        with mock.patch.object(pipeline, "embed_texts", return_value=[[1.0, 0.0]]), \
+             mock.patch.object(pipeline, "minimax_chat", return_value='{"claims": []}'):
+            for requested, stored in cases:
+                with contextlib.closing(sqlite3.connect(self.root / "library.db")) as db, db:
+                    db.executemany("UPDATE videos SET categories=? WHERE job=?",
+                                   [(json.dumps([requested]), "a"), (stored, "b")])
+                filters = pipeline.SearchFilter(category=requested, kind="speech")
+                with self.subTest(categories=stored, route="library"):
+                    listed = pipeline.query_videos(self.root, filters={"category": requested}, readonly=True)
+                    self.assertEqual([row["job"] for row in listed["items"]], ["a"])
+                for mode in ("fts", "semantic", "hybrid"):
+                    with self.subTest(categories=stored, route=mode):
+                        result = pipeline.retrieve_evidence(self.root, "AI", 10, filters=filters, mode=mode,
+                                                            embed_backend="local", embed_model="fixture", strict=True)
+                        self.assertEqual(result["retrieval"]["retrieval_mode"], mode)
+                        self.assertEqual({hit["job"] for hit in result["evidence"]}, {"a"})
+                with self.subTest(categories=stored, route="ask"):
+                    result = pipeline.answer_question(self.root, "AI", "", "fixture", 10, filters=filters,
+                                                      hybrid=True, embed_backend="local", embed_model="fixture")
+                    self.assertEqual({(hit["job"], hit["start"], hit["end"]) for hit in result["citations"]},
+                                     {("a", 10, 15), ("a", 70, 75)})
+                    self.assertEqual({pipeline.hit_time_label(hit) for hit in result["citations"]},
+                                     {"00:00:10", "00:01:10"})
+
     def test_queries_are_read_only_even_for_legacy_schema(self):
         before = (self.root / "library.db").read_bytes()
         with mock.patch.object(pipeline, "index_connection", side_effect=AssertionError("write connection")):
