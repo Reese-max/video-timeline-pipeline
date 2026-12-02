@@ -11,7 +11,7 @@ import mcp_server as server
 
 class ProtocolSmokeTests(unittest.TestCase):
     def test_report_reconciliation_uses_fresh_widget_cache_key(self):
-        released_uri = server.ui_uri(21)
+        released_uri = server.ui_uri(23)
         self.assertNotEqual(server.UI_URI, released_uri)
         self.assertIn(released_uri, server.LEGACY_UI_URIS)
 
