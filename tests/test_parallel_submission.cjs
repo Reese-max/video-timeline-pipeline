@@ -120,28 +120,75 @@ async function test(name, run) { await run(); console.log('ok ' + (++count) + ' 
     assert(h.prompts[0].includes('job_id=first') && h.prompts[0].includes('get_prepared_video'));
     assert.equal(h.elements.get('ask').disabled, true, 'the manual button must not resend');
   });
-  await test('partial auto-started analysis waits for the user', async () => {
+  // A partial result still carried 135 transcript lines (job d9dbf3913875, 2026-12-01);
+  // waiting for a click left ChatGPT summarising from the post title.
+  await test('partial auto-started analysis with evidence sends one summary request', async () => {
     const h = harness(autoStartFlow(analysis('first', true)));
+    await h.flush(); await h.poll(); await h.flush(); await h.poll(); await h.flush();
+    assert.equal(h.prompts.length, 1);
+  });
+  await test('partial analysis without any evidence waits for the user', async () => {
+    const h = harness(autoStartFlow({ ...analysis('first', true), transcript: { segments: [] }, timeline: [] }));
     await h.flush(); await h.poll(); await h.flush(); await h.poll(); await h.flush();
     assert.equal(h.prompts.length, 0);
     assert.equal(h.elements.get('ask').disabled, false);
   });
-  await test('a manual retry after a partial auto-start never sends on its own', async () => {
-    // Review finding: eligibility belongs to the auto-started operation, not the job.
+  // ChatGPT remounted the widget ~30 s after it started the analysis (job ca55839c57da,
+  // 2026-12-01); the new instance polled to completion but had no auto-start memory.
+  await test('a remounted widget that watches the analysis finish sends one summary request', async () => {
+    const h = harness({ output: job('first'), saved: { privateContent: { jobId: 'first', operationId: 'analysis-1' } }, respond(name) {
+      if (name === 'get_prepared_video') return { prepared: job('first'), analysis: null, drive_configured: false, active_operation: pending('analysis-1', 'analyze', 'running') };
+      if (name === 'get_video_job') return completed(analysis('first'), 'analysis', 'analysis-1');
+      throw new Error('Unexpected ' + name);
+    } });
+    await h.flush();
+    assert.equal(h.prompts.length, 0, 'no request while the analysis is still running');
+    await h.poll(); await h.flush();
+    assert.equal(h.prompts.length, 1);
+    assert.equal(h.elements.get('ask').disabled, true, 'the manual button must not resend');
+  });
+  await test('a remounted widget never resends a receipt saved by the earlier instance', async () => {
+    const h = harness({ output: job('first'), saved: { privateContent: { jobId: 'first', operationId: 'analysis-1', followUps: { ['first:' + 'a'.repeat(64)]: 'sent' } } }, respond(name) {
+      if (name === 'get_prepared_video') return { prepared: job('first'), analysis: null, drive_configured: false, active_operation: pending('analysis-1', 'analyze', 'running') };
+      if (name === 'get_video_job') return completed(analysis('first'), 'analysis', 'analysis-1');
+      throw new Error('Unexpected ' + name);
+    } });
+    await h.flush(); await h.poll(); await h.flush();
+    assert.equal(h.prompts.length, 0);
+  });
+  await test('a manual retry after a partial hand-over waits for the user and is not blocked by the partial receipt', async () => {
+    // The cache signature does not change on retry; the partial receipt must not disable the complete result's button.
     let analyses = 0;
     const h = harness({ output: { ...pending('prepare-1', 'prepare'), job_id: undefined }, respond(name, args) {
       if (name === 'get_video_job') return args.operation_id === 'prepare-1' ? completed(job('first'), 'prepared', 'prepare-1')
-        : args.operation_id === 'analysis-1' ? completed(analysis('first', true), 'analysis', 'analysis-1') : completed({ ...analysis('first'), cache_signature: 'retry' }, 'analysis', 'analysis-2');
+        : args.operation_id === 'analysis-1' ? completed(analysis('first', true), 'analysis', 'analysis-1') : completed(analysis('first'), 'analysis', 'analysis-2');
       if (name === 'get_prepared_video') return { prepared: job('first'), analysis: null, drive_configured: false };
       if (name === 'analyze_prepared_video') return pending('analysis-' + (++analyses), 'analyze');
       throw new Error('Unexpected ' + name);
     } });
     await h.flush(); await h.poll(); await h.flush(); await h.poll(); await h.flush();
-    assert.equal(h.prompts.length, 0);
+    assert.equal(h.prompts.length, 1, 'the partial auto-start hands its evidence over once');
     await h.click('analyze'); await h.poll(); await h.flush();
     assert.equal(analyses, 2, 'the manual retry must reach the server');
+    assert.equal(h.prompts.length, 1, 'a manual retry never sends on its own');
+    assert.equal(h.elements.get('ask').disabled, false, 'the user can hand over the complete result');
+    await h.click('ask'); assert.equal(h.prompts.length, 2);
+  });
+  await test('a manual resume after a failed auto-start never sends on its own', async () => {
+    // Review finding: resume_video_job returns a new operation id that must count as manual too.
+    const h = harness({ output: { ...pending('prepare-1', 'prepare'), job_id: undefined }, respond(name, args) {
+      if (name === 'get_video_job') return args.operation_id === 'prepare-1' ? completed(job('first'), 'prepared', 'prepare-1')
+        : args.operation_id === 'analysis-1' ? { ...pending('analysis-1', 'analyze'), status: 'failed', error: 'boom' } : completed(analysis('first'), 'analysis', 'analysis-2');
+      if (name === 'get_prepared_video') return { prepared: job('first'), analysis: null, drive_configured: false };
+      if (name === 'analyze_prepared_video') return pending('analysis-1', 'analyze');
+      if (name === 'resume_video_job') return pending('analysis-2', 'analyze');
+      throw new Error('Unexpected ' + name);
+    } });
+    await h.flush(); await h.poll(); await h.flush(); await h.poll(); await h.flush();
+    await h.click('resume'); await h.poll(); await h.flush();
+    assert(h.calls.some(call => call.name === 'resume_video_job'), 'the resume must reach the server');
+    assert.equal(h.elements.get('findings').hidden, false, 'the resumed analysis completed');
     assert.equal(h.prompts.length, 0);
-    assert.equal(h.elements.get('ask').disabled, false, 'the user can still ask manually');
   });
   await test('restored analysis never sends a request on its own', async () => {
     const h = harness({ output: job('first'), snapshot: { prepared: job('first'), analysis: analysis('first'), drive_configured: false, latest_operation: completed(analysis('first'), 'analysis', 'analysis-1') } });
