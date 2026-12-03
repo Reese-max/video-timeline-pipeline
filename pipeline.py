@@ -6599,9 +6599,15 @@ def validate_grounded_answer(raw: Any, evidence: list[dict[str, Any]]) -> dict[s
             continue
         # ID and verbatim quote checks do not prove an arbitrary paraphrase. Only
         # release extractive claims with a small, explicit attribution vocabulary.
-        remainder = text
-        for quote in quotes:
-            remainder = remainder.replace(quote, "")
+        # Remove complete quotes in a single pass so a shorter quote does not
+        # erase part of a longer one or stand in for an independent excerpt.
+        distinct_quotes = set(quotes)
+        pattern = re.compile("|".join(re.escape(quote) for quote in sorted(distinct_quotes, key=len, reverse=True)))
+        matched_quotes = {match.group() for match in pattern.finditer(text)}
+        if matched_quotes != distinct_quotes:
+            rejected.append("quote_mismatch")
+            continue
+        remainder = pattern.sub("", text)
         attributions = (("影片講者提到", "影片講者表示", "講者說") if kind == "speaker_statement" else ("影片顯示",))
         for attribution in attributions:
             remainder = remainder.replace(attribution, "")

@@ -15,6 +15,21 @@ import pipeline
 import scoring
 
 
+def test_cross_video_claim_preserves_overlapping_quotes():
+    evidence = [
+        {"occurrence_id": "a", "resolution": "resolved", "job": "a", "kind": "speech", "text": "付款"},
+        {"occurrence_id": "b", "resolution": "resolved", "job": "b", "kind": "speech", "text": "尚未付款"},
+    ]
+    claim = {"text": "付款和尚未付款", "support_kind": "cross_video_synthesis",
+             "evidence_ids": ["a", "b"], "quotes": ["付款", "尚未付款"]}
+    assert pipeline.validate_grounded_answer({"claims": [claim]}, evidence)["status"] == "grounded"
+
+    claim["text"] = "尚未付款"
+    result = pipeline.validate_grounded_answer({"claims": [claim]}, evidence)
+    assert result["status"] == "insufficient_evidence"
+    assert result["rejected_claims"] == ["quote_mismatch"]
+
+
 class RetrievalTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
