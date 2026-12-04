@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 新增：分析啟動的伺服器後備（**預設啟用**）。準備完成後若 widget 沒有掛載或沒有啟動分析，伺服器在準備完成約 `MCP_ANALYSIS_FALLBACK_SECONDS` 秒（預設 120，設 `0` 停用）後自行排入一次 analyze（只在之後 30 分鐘內生效，避免功能上線或重啟時回頭分析舊工作）；已有任何 analyze 紀錄、已留下分析檔案（含 partial 與失敗的嘗試）、同步分析進行中或媒體已過期的工作不動。已設定 Drive 且該工作沒有任何 drive 紀錄與已完成備份時一併排入 drive；同步（`background=false`）準備成功的工作以記憶體登記涵蓋（重啟後該登記遺失）。`get_prepared_video` 與已完成的 prepare 工作新增 `analysis_state` 欄位（`completed`／`queued`／`running`／`failed`／`not_started`，附 `operation_id`、`auto_start_in_seconds`、`user_message` 與 `next_steps`），指示模型在分析完成前不得依標題或貼文文字摘要；先前的分析結果已失效或不完整時，要先徵得使用者同意才重新分析。另每次經 MCP 的工具呼叫在服務日誌印一行 `[tool] name=… job_id=… operation_id=… outcome=… ms=…`，方便追查哪個工具被呼叫（只記合法十六進位 id 與格式合法的工具名稱，不記網址或文字）。
+
 - 修正：MiniMax 回 HTTP 529（過載）時改為隔 30 秒、再隔 90 秒各重試一次，仍失敗才退回只含語音的報告。A1 近期約三成畫面分析請求遇到 529，原本一律直接放棄畫面。529 不計費，重試只多花等待時間。
 - 修正：MiniMax 整支影片分析與畫面事件補漏改用 SSE 串流接收，避免長回應在非串流模式下遺失；保留完成狀態檢查、成本守衛、重試、取消與總時限，摘要及問答維持非串流。
 - 修正：串流超過 `MINIMAX_STREAM_IDLE_TIMEOUT_SECONDS`（預設 300 秒）收不到資料就中斷並重試，不再等滿影片請求的 3600 秒；`MINIMAX_MODEL=MiniMax-M3.1-Flash` 時摘要不送 `thinking: disabled`（該模型會回 HTTP 400 code 2013）。
