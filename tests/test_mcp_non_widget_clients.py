@@ -130,6 +130,8 @@ class AnalyzeVideoUrlTests(unittest.TestCase):
         self.assertEqual(result["operation"], "prepare")
         self.assertIn("analyze_video_url", result["next_step"])
         self.assertIn("Do not summarize", result["next_step"])
+        # Gemini caps tool calls per turn; it must be told to stop and report progress, not guess.
+        self.assertIn("cannot make another tool call", result["next_step"])
         prepares = self._operations("prepare")
         self.assertEqual(len(prepares), 1)
         inputs = json.loads(prepares[0]["inputs"])
