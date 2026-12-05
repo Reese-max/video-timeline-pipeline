@@ -2951,8 +2951,12 @@ async def get_prepared_video(job_id: str) -> dict[str, Any]:
 
 ANALYZE_VIDEO_SEGMENT_SECONDS = 120
 ANALYZE_VIDEO_WAIT_NEXT_STEP = (
+    "The analysis is still running and no video content is available yet. "
     "Call analyze_video_url again with the same url and upload_drive to keep waiting. "
-    "Do not summarize the video from its title, metadata or memory."
+    "If you cannot make another tool call in this turn, stop and tell the user the analysis "
+    "is still in progress (with the progress percent if given) and to ask again in a few "
+    "minutes; the finished result is kept and returns immediately. "
+    "Do not summarize or guess the video from its title, metadata or memory."
 )
 ANALYZE_VIDEO_DONE_NEXT_STEP = (
     "Answer the user from the returned transcript and visual timeline evidence only; "
@@ -3048,7 +3052,8 @@ def _analyze_video_url_step(source_url: str, job_id: str, max_segments: int | No
         "One-call flow for clients without the widget: prepares the video and runs the server-side "
         "analysis in the background, polling until wait_seconds elapses. Calling again with the same "
         "url continues the same job. Set upload_drive=false to opt out of the Google Drive backup. "
-        "When status=running, call this tool again with the same url as next_step says; when "
+        "When status=running, call this tool again with the same url as next_step says, or if you "
+        "cannot call again in this turn, tell the user it is still analyzing and to ask later; when "
         "status=complete, answer only from the returned transcript and visual timeline. "
         "Never describe the video from its title, metadata or memory."
     ),
