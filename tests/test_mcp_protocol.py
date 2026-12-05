@@ -38,7 +38,7 @@ class ProtocolSmokeTests(unittest.TestCase):
                     headers['MCP-Protocol-Version'] = result['protocolVersion']
                     self.assertEqual(client.post('/mcp', headers=headers, json={'jsonrpc': '2.0', 'method': 'notifications/initialized'}).status_code, 202)
                     tools = {tool['name']: tool for tool in call('tools/list', {}, 2)['tools']}
-                    self.assertEqual(set(tools), {'probe_video_source', 'prepare_video_for_chatgpt', 'prepare_uploaded_video', 'analyze_prepared_video', 'upload_prepared_video_to_drive', 'get_prepared_video', 'get_video_job', 'cancel_video_job', 'resume_video_job', 'collect_social_post', 'ingest_video_segments', 'finalize_analysis_report'})
+                    self.assertEqual(set(tools), {'probe_video_source', 'prepare_video_for_chatgpt', 'prepare_uploaded_video', 'analyze_prepared_video', 'upload_prepared_video_to_drive', 'get_prepared_video', 'get_video_job', 'cancel_video_job', 'resume_video_job', 'collect_social_post', 'ingest_video_segments', 'finalize_analysis_report', 'analyze_video_url'})
                     self.assertEqual(tools['get_video_job']['inputSchema']['required'], ['operation_id'])
                     self.assertIn('background', tools['prepare_video_for_chatgpt']['inputSchema']['properties'])
                     resources = call('resources/list', {}, 3)['resources']
@@ -80,7 +80,17 @@ class ProtocolSmokeTests(unittest.TestCase):
                     for number, legacy in enumerate(server.LEGACY_UI_URIS, 5):
                         self.assertEqual(call('resources/read', {'uri': legacy}, number)['contents'][0]['text'], contents[0]['text'])
                     self.assertEqual([uri.split('/')[-1].split('-')[0] for uri in server.LEGACY_UI_URIS], ['v22', 'v23'])
-                    self.assertEqual(tools['prepare_video_for_chatgpt']['_meta']['openai/outputTemplate'], server.UI_URI)
+                    # offline-fixture is not a widget client: widget-only meta is stripped from tools.
+                    non_widget_meta = tools['prepare_video_for_chatgpt']['_meta']
+                    self.assertNotIn('openai/outputTemplate', non_widget_meta)
+                    self.assertNotIn('resourceUri', non_widget_meta.get('ui') or {})
+                    # A widget-capable (OpenAI) session still gets the meta, minus analyze_video_url.
+                    headers.pop('Mcp-Session-Id', None)
+                    call('initialize', {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'openai-mcp', 'version': '1'}}, 14)
+                    self.assertEqual(client.post('/mcp', headers=headers, json={'jsonrpc': '2.0', 'method': 'notifications/initialized'}).status_code, 202)
+                    widget_tools = {tool['name']: tool for tool in call('tools/list', {}, 15)['tools']}
+                    self.assertNotIn('analyze_video_url', widget_tools)
+                    self.assertEqual(widget_tools['prepare_video_for_chatgpt']['_meta']['openai/outputTemplate'], server.UI_URI)
                     health = client.get('/health').json()
                     deadline = time.monotonic() + 3
                     while health['writer_busy'] and time.monotonic() < deadline:
