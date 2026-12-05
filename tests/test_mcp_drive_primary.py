@@ -120,6 +120,29 @@ class DrivePrimaryTests(unittest.TestCase):
             asyncio.run(server.analyze_prepared_video(JOB, background=True))
         self.assertEqual([call.args[0] for call in queue.submit.call_args_list], ["analyze", "drive"])
 
+    def test_analysis_can_opt_out_of_the_drive_backup(self):
+        shutil.rmtree(self.job / "analysis")
+        queue = MagicMock()
+        queue.submit.side_effect = lambda operation, inputs, job_id: {
+            "operation_id": "a" * 32, "operation": operation, "status": "queued", "job_id": job_id}
+        with patch.object(server, "get_queue", return_value=queue), \
+             patch.object(server, "storage_policy", return_value=MagicMock()), \
+             patch.object(drive_storage, "configured", return_value=True):
+            asyncio.run(server.analyze_prepared_video(JOB, background=True, upload_drive=False))
+        self.assertEqual([call.args[0] for call in queue.submit.call_args_list], ["analyze"])
+
+    def test_busy_sync_analysis_keeps_the_drive_opt_out(self):
+        shutil.rmtree(self.job / "analysis")
+        queue = MagicMock()
+        queue.submit.side_effect = lambda operation, inputs, job_id: {
+            "operation_id": "a" * 32, "operation": operation, "status": "queued", "job_id": job_id}
+        with patch.object(server, "get_queue", return_value=queue), \
+             patch.object(server, "storage_policy", return_value=MagicMock()), \
+             patch.object(server, "run_job", side_effect=server.JobBusyError("busy")), \
+             patch.object(drive_storage, "configured", return_value=True):
+            asyncio.run(server.analyze_prepared_video(JOB, upload_drive=False))
+        self.assertEqual([call.args[0] for call in queue.submit.call_args_list], ["analyze"])
+
     def test_playback_links_record_their_expiry(self):
         policy = MagicMock()
         with patch.object(server, "storage_policy", return_value=policy), \
