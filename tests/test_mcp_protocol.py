@@ -1,7 +1,9 @@
+import io
 import json
 import tempfile
 import time
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -45,10 +47,15 @@ class ProtocolSmokeTests(unittest.TestCase):
                     files = [{'file_id': 'file-preview', 'download_url': 'https://files.example/preview.jpg',
                               'mime_type': 'image/jpeg', 'file_name': 'preview_000.jpg'}]
                     ranges = [{'start_seconds': 0.125, 'end_seconds': 119.875}]
-                    with patch.object(server, 'normalize_file_references', wraps=server.normalize_file_references) as receive:
+                    with patch.object(server, 'normalize_file_references', wraps=server.normalize_file_references) as receive, \
+                            redirect_stdout(io.StringIO()) as log:
                         handoff = call('tools/call', {'name': 'ingest_video_segments',
                                        'arguments': {'files': files, 'segment_ranges': ranges}}, 5)
                     self.assertFalse(handoff.get('isError', False))
+                    # The real request path leaves exactly one fixed log line per tool call.
+                    tool_lines = [line for line in log.getvalue().splitlines() if line.startswith('[tool]')]
+                    self.assertEqual(len(tool_lines), 1, log.getvalue())
+                    self.assertRegex(tool_lines[0], r'^\[tool\] name=ingest_video_segments job_id=\S+ operation_id=\S+ outcome=ok ms=\d+$')
                     receive.assert_called_once_with(files)
                     self.assertEqual(handoff['structuredContent']['files_received'], 1)
                     self.assertEqual(handoff['structuredContent']['files'][0]['start_seconds'], 0.125)
