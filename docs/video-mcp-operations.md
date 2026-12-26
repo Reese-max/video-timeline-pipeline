@@ -4,8 +4,8 @@
 
 1. Call `prepare_video_for_chatgpt(url, background=true)`. The result includes an
    `operation_id` immediately; poll `get_video_job` at the suggested interval.
-2. When preparation completes, open the widget and press **開始分析**. The widget
-   queues `analyze_prepared_video(..., background=true)` and displays progress.
+2. When preparation completes, the widget automatically queues
+   `analyze_prepared_video(..., background=true)` and displays progress.
 3. Review transcript and sampled observations. Clicking a timestamp selects the
    relevant MP4 segment and seeks to the corresponding local offset.
 4. Press **交給 ChatGPT 整理** to request a summary of the saved evidence. Remounting
@@ -33,6 +33,25 @@ operation. SQLite stores the queue in `.video-state`, whose files are private.
 Preparation and analysis that were running at server restart return to the queue.
 An uncertain Drive write becomes `interrupted` and requires explicit resume;
 existing verified Drive file IDs are reused by the upload layer.
+
+Analysis normally starts from the widget after preparation completes. When the
+widget is never mounted or never starts it, the server queues one analysis
+itself `MCP_ANALYSIS_FALLBACK_SECONDS` (default 120, enabled by default, `0`
+disables) after the prepare completed, and only within the following 30 minutes,
+so enabling or restarting the service never re-analyses old jobs. A job is
+skipped when it already has any `analyze` queue record or any saved analysis
+files (including partial results and failed attempts), while a synchronous
+analysis is running, or when its prepared media is gone; Drive is queued
+alongside only when configured, no `drive` record exists and no verified backup
+is present. Synchronous preparations register in memory, so a restart loses
+only that pending fallback. `get_prepared_video` and a completed prepare
+operation report this as `analysis_state` (`completed`, `queued`, `running`,
+`failed` or `not_started`, with `operation_id`, `auto_start_in_seconds`,
+`user_message` and `next_steps`). When an earlier run left a record or files but
+no usable result, `next_steps` asks the model to get the user's consent before
+starting another paid run. The fallback runs on the queue scheduler, which
+starts with the first queue use: any background call, status read or `/health`
+probe.
 
 Each background operation runs in its own process group. Cancellation, the total
 deadline, and loss of the parent process terminate the worker and descendants.
